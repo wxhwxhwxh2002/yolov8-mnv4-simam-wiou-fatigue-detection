@@ -1,0 +1,5 @@
+path: ../yawdd
+train: train/images
+val: test/images
+nc: 4
+names: ['eyeopen', 'eyeclose', 'mouthopen', 'mouthclose']

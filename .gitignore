@@ -1,0 +1,22 @@
+runs/
+runs/**/train_batch*.jpg
+runs/**/val_batch*.jpg
+runs/**/weights/epoch*.pt
+
+# keep these
+!final_model/**
+!onnx_models/**
+
+# python + notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# env
+.env
+.venv/

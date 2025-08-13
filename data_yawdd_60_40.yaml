@@ -1,0 +1,5 @@
+path: ../yawdd/data_split_correct/60_40
+train: train/images
+val: val/images
+nc: 4
+names: ['eyeopen', 'eyeclose', 'mouthopen', 'mouthclose']
