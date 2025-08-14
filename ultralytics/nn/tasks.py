@@ -184,11 +184,11 @@ class BaseModel(torch.nn.Module):
                 self._profile_one_layer(m, x, dt)
             if hasattr(m, 'backbone'):
                 x = m(x)
-                # o4mini添加：
-                # 如果 x 不是 list，则将其包装为 list
+                # add
+                # if x is not a list or tuple, wrap it in a list
                 if not isinstance(x, (list, tuple)):
                     x = [x]
-                # o4mini添加结束
+                # add
                 for _ in range(5 - len(x)):
                     x.insert(0, None)
                 for i_idx, i in enumerate(x):
@@ -1625,7 +1625,7 @@ def parse_model(d, ch, verbose=True):
     if verbose:
         LOGGER.info(f"\n{'':>3}{'from':>20}{'n':>3}{'params':>10}  {'module':<45}{'arguments':<30}")
     ch = [ch]
-    is_backbone = False # 是否为 backbone
+    is_backbone = False # whether model is a backbone
     layers, save, c2 = [], [], ch[-1]  # layers, savelist, ch out
     base_modules = frozenset(
         {
@@ -1791,9 +1791,9 @@ def parse_model(d, ch, verbose=True):
         if isinstance(c2, list):
             is_backbone = True
             m_ = m
-            # 如果 m 已经是实例（如 timm.create_model 返回），直接使用该实例，否则实例化 o4mini
+            # If m is already an instance (e.g. returned by timm.create_model), use it directly; otherwise, instantiate
             # m_ = m if not callable(m) or isinstance(m, nn.Module) and not hasattr(m, '__call__') else m(*args)
-            # 结束
+            # end
             m_.backbone = True
         else:
             m_ = nn.Sequential(*(m(*args) for _ in range(n))) if n > 1 else m(*args)
